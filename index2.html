@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bones</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+
+  body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000); /* Dark Gray to Black */
+    color: #e0e0e0; /* Light gray text */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3rem;
+    text-align: center;
+    background: linear-gradient(90deg, #b0b0b0, #ffffff); /* Light gradient for title */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #c0c0c0;
+  }
+
+  .button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #333333, #555555); /* Dark Gray gradient */
+    color: #fff;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255,255,255,0.08); /* subtle shine */
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+  }
+
+  .btn:hover::before {
+    left: 125%;
+  }
+
+  .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.8);
+  }
+
+  /* حركة خلفية بسيطة */
+  body::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03), transparent 70%);
+    animation: rotateBG 20s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes rotateBG {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    p { font-size: 1rem; margin-bottom: 25px; }
+    .btn { padding: 14px 30px; font-size: 1rem; }
+    .button-container { gap: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Bones</h1>
+<p>Start to learn</p>
+
+<div class="button-container">
+  <a href="https://yusuffaraag000-alt.github.io/cow-bones-2/" class="btn">Cow skeleton </a>
+  <a href="index3.html" class="btn">Hindlimb </a>
+  <a href="soon.html" class="btn">Forelimb </a>
+  <a href="soon.html" class="btn">Trunk</a>
+  <a href="soon.html" class="btn">Head</a>
+</div>
+
+</body>
+</html>

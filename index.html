@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>Anatomy</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      color: #ffffff;
+      background: radial-gradient(circle at center, #1a1a1a, #0f0f0f 80%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    canvas#bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      animation: fadeSlideUp 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #cccccc, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px #ffffff33;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin-bottom: 35px;
+    }
+
+    .enter-btn {
+      background: linear-gradient(135deg, #555555, #dddddd);
+      color: #1a1a1a;
+      border: none;
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px #55555555;
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #ffffffaa;
+    }
+
+    .bg-logo {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 450px;
+      opacity: 0.9;
+      animation: floatLogo 1.8s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes floatLogo {
+      0% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-48%) translateX(20px); }
+      100% { transform: translateY(-52%) translateX(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo, .logo-right {
+      position: absolute;
+      top: 20px;
+      width: 100px;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.6);
+      animation: fadeInScale 2s ease forwards;
+      z-index: 10;
+    }
+
+    .logo { left: 30px; animation-delay: 0.5s; filter: drop-shadow(0 0 10px #ffffffaa); }
+    .logo-right { right: 30px; animation-delay: 0.8s; filter: drop-shadow(0 0 10px #ccccccaa); }
+
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; justify-content: center; text-align: center; }
+      .bg-logo { position: static; width: 280px; margin-bottom: 25px; animation: floatLogoMobile 1.8s ease-in-out infinite alternate; }
+      @keyframes floatLogoMobile {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0); }
+      }
+      h1 { font-size: 2.2rem; }
+      p { font-size: 1rem; }
+      .enter-btn { padding: 12px 25px; font-size: 1rem; }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 60px;
+      font-family: 'Poppins', sans-serif;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .footer p { font-size: 18px; color: #ddd; margin: 0; }
+    .footer a { color: #ffffff; text-decoration: none; font-weight: 600; transition: 0.3s ease; }
+    .footer a:hover { color: #bbbbbb; text-shadow: 0 0 8px #ffffff; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <img src="image1.svg" alt="Logo" class="bg-logo" />
+
+  <div class="content">
+    <h1>Anatomy</h1>
+ 
+    <button class="enter-btn" onclick="enterSite()">Go to  Animal body</button>
+  </div>
+
+  <footer class="footer">
+    
+  </footer>
+
+  
+
+  <script>
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    const bubbles = [];
+
+    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 25; i++) {
+      bubbles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 20 + 5,
+        dx: (Math.random() - 0.5) * 1.2,
+        dy: (Math.random() - 0.5) * 1.2,
+        c: `rgba(200,200,200, 0.12)`
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let b of bubbles) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = b.c;
+        ctx.fill();
+        b.x += b.dx; b.y += b.dy;
+        if (b.x < 0 || b.x > w) b.dx *= -1;
+        if (b.y < 0 || b.y > h) b.dy *= -1;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    function enterSite() {
+      document.body.style.transition = "opacity 0.8s ease";
+      document.body.style.opacity = "0";
+      setTimeout(() => { window.location.href = "index2.html"; }, 800);
+    }
+  </script>
+</body>
+</html>
